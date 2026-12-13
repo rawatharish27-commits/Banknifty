@@ -1,0 +1,31 @@
+services:
+  - type: worker
+    name: bnf-big-move-agent
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    autoDeploy: true
+    disk:
+      name: bnf-agent-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: TZ
+        value: Asia/Kolkata
+      - key: BNF_TICK_PERSIST
+        value: /var/data/tick_delta.json
+      - key: ANGEL_API_KEY
+        sync: false
+      - key: ANGEL_CLIENT_CODE
+        sync: false
+      - key: ANGEL_PIN
+        sync: false
+      - key: ANGEL_TOTP_SECRET
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
